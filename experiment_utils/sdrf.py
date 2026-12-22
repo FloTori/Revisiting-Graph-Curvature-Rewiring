@@ -32,7 +32,9 @@ def rewiring_worker(cand_batch,C_og,A_sub,ind_x,ind_y,cons_fc):
     G_submulti = nx.from_scipy_sparse_array(sparse_A_submulti)
     G_submulti = G_submulti.to_undirected()
 
-    edge_indx = np.array([ind_x,ind_y])
+    # Local node order can flip the target. Undirected scores are stored
+    # only in the upper triangle, so request and read that entry.
+    edge_indx = np.sort([ind_x, ind_y])
     edge_tss = np.tile(edge_indx,(len(cand_batch),1))
     edge_multi = edge_tss +np.tile(idxes_cand,(2,1)).T
 
